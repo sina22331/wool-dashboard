@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2"},"description":"羊毛监控看板：展示 Cloudflare Worker 羊毛监控 API 的状态、监控源与关键词，并提供手动检查 / 测试推送等管理操作。部署目标：orkestr.eu 免费 Starter 档。","engines":{"node":">=20"},"license":"MIT","main":"server.js","name":"wool-dashboard","scripts":{"start":"node server.js"},"version":"1.0.0"}
