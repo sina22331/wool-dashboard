@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>羊毛监控看板</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>🧶 羊毛监控看板</h1>
+  <p class="sub">数据源：<span id="workerUrl">—</span> · <span id="updated">未刷新</span></p>
+</header>
+
+<main>
+  <section class="cards" id="cards">
+    <div class="card"><div class="num" id="cSources">—</div><div class="label">监控源</div></div>
+    <div class="card"><div class="num" id="cKwPos">—</div><div class="label">正向关键词</div></div>
+    <div class="card"><div class="num" id="cKwNeg">—</div><div class="label">反向关键词</div></div>
+    <div class="card"><div class="num" id="cHistory">—</div><div class="label">历史条数</div></div>
+    <div class="card"><div class="num" id="cToday">—</div><div class="label">今日推送</div></div>
+  </section>
+
+  <section class="card-box" id="tgBox" hidden>
+    <h2>📨 Telegram Webhook</h2>
+    <p id="tgInfo">—</p>
+  </section>
+
+  <section class="actions">
+    <button id="btnCheck">🔍 手动检查</button>
+    <button id="btnTest">📤 测试推送</button>
+    <button id="btnRefresh" class="ghost">↻ 刷新</button>
+    <span id="toast" class="toast"></span>
+  </section>
+
+  <section class="card-box">
+    <h2>📡 监控源</h2>
+    <ul id="sourceList" class="list"><li class="muted">加载中…</li></ul>
+    <form id="formSource" class="form">
+      <input name="name" placeholder="名称，如 NodeSeek" required>
+      <input name="url" placeholder="RSS 地址 https://…" required>
+      <button type="submit">添加监控源</button>
+    </form>
+  </section>
+
+  <section class="card-box">
+    <h2>🔍 关键词</h2>
+    <ul id="kwList" class="list"><li class="muted">加载中…</li></ul>
+    <form id="formKw" class="form">
+      <input name="keyword" placeholder="关键词，如 红包" required>
+      <select name="positive">
+        <option value="true">正向（想收到的）</option>
+        <option value="false">反向（要过滤的）</option>
+      </select>
+      <button type="submit">添加关键词</button>
+    </form>
+  </section>
+
+  <footer class="muted">
+    v1 仅展示计数、监控源与关键词，不存历史记录。历史记录是 v2 选项（orkestr Postgres 插件）。
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
